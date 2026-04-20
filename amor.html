@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+}
+
+#mensaje {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    font-size: 22px;
+}
+
+canvas {
+    display: block;
+}
+
+.heart {
+    position: absolute;
+    color: pink;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); opacity: 1; }
+    to { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+
+</head>
+<body>
+
+<div id="mensaje"></div>
+<canvas id="canvas"></canvas>
+
+<!-- Música (puedes cambiar el link si quieres) -->
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const texto = "Eres lo más bonito que me ha pasado ❤️ Te amo muchísimo amor de mi vida mamá de liam y abi y Pilón 💖";
+let i = 0;
+
+function escribir() {
+    if (i < texto.length) {
+        document.getElementById("mensaje").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 60);
+    }
+}
+escribir();
+
+// Canvas rosa
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let t = 0;
+
+function drawRose() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+
+    for (let i = 0; i < 800; i++) {
+        let angle = i * 0.02;
+        let r = 180 * Math.sin(4 * angle + t);
+
+        let x = r * Math.cos(angle);
+        let y = r * Math.sin(angle);
+
+        ctx.fillStyle = `hsl(${i % 360}, 100%, 60%)`;
+        ctx.beginPath();
+        ctx.arc(x, y, 2, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    ctx.restore();
+
+    t += 0.02;
+    requestAnimationFrame(drawRose);
+}
+drawRose();
+
+// Corazones flotando
+function crearCorazon() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+</script>
+
+</body>
+</html>
